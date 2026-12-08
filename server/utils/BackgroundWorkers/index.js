@@ -42,6 +42,16 @@ class BackgroundService {
       timeout: "6m",
       interval: "9hr",
     },
+    {
+      name: "optimize-lancedb",
+      timeout: "10m",
+      interval: "12hr",
+    },
+    {
+      name: "cleanup-tts-audio",
+      timeout: "7m",
+      interval: "10hr",
+    },
   ];
 
   #memoryJobs = [
