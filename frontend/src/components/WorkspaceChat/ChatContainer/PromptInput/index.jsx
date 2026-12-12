@@ -383,6 +383,8 @@ export default function PromptInput({
                     <AttachItem
                       workspaceSlug={workspaceSlug}
                       workspaceThreadSlug={threadSlug}
+                      isStreaming={isStreaming}
+                      sendCommand={sendCommand}
                     />
                     <AgentSessionButton
                       sendCommand={sendCommand}
