@@ -241,12 +241,6 @@ const TRANSLATIONS = {
         title: "Vertreter",
       },
     },
-    history: {
-      title: "Chat-Verlauf",
-      "desc-start":
-        "Die Anzahl der vorherigen Chats, die in das Kurzzeitgedächtnis der Antwort einbezogen werden.",
-      recommend: "Empfohlen 20. ",
-    },
     prompt: {
       title: "Prompt",
       description:
@@ -299,6 +293,21 @@ const TRANSLATIONS = {
       "Die Antwort hat das maximale Limit an Ausgabe-Token erreicht. Erhöhen Sie die maximale Anzahl an Ausgabe-Token des Modells, um längere Antworten zu ermöglichen.",
     no_response: "Das Modell hat nicht geantwortet.",
     agent_session_exited: "Sie haben die Agentensitzung beendet.",
+    history_overflow: {
+      title: "Kontextverwaltung",
+      description:
+        "Was passiert, wenn ein Chat nicht mehr in das Kontextfenster des Modells passt.",
+      compact: {
+        title: "Ältere Nachrichten zusammenfassen (empfohlen)",
+        description:
+          "Ältere Nachrichten werden durch eine Zusammenfassung ersetzt, wie es /compact tut.",
+      },
+      prune: {
+        title: "Älteste Nachrichten weglassen",
+        description:
+          "Die ältesten Nachrichten werden nicht an das Modell übergeben. Es wird nichts zusammengefasst.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Vektordatenbank-Identifikator",
@@ -344,10 +353,27 @@ const TRANSLATIONS = {
       wait: "-- warte auf Modelle --",
     },
     skill: {
-      rag: {
-        title: "RAG & Langzeitgedächtnis",
+      contextSearch: {
+        title: "Kontextsuche",
         description:
-          'Erlauben Sie dem Agenten, Ihre lokalen Dokumente zu nutzen, um eine Abfrage zu beantworten oder bitten Sie den Agenten, Inhalte für den Langzeitabruf zu "merken".',
+          "Erlauben Sie dem Agenten, Ihre eingebetteten Dokumente und Erinnerungen zu durchsuchen, um eine Abfrage zu beantworten, und neue Erinnerungen zu speichern, wenn Sie darum bitten.",
+        skills: {
+          "search-documents": {
+            title: "Eingebettete Dokumente",
+            description:
+              "Die im Arbeitsbereich eingebetteten Dokumente durchsuchen",
+          },
+          "search-memories": {
+            title: "Erinnerungen",
+            description:
+              "Ihre globalen Erinnerungen und die Erinnerungen des Arbeitsbereichs durchsuchen",
+          },
+          "save-memory": {
+            title: "Erinnerungen speichern",
+            description:
+              "Eine Erinnerung im Arbeitsbereich speichern, wenn Sie den Agenten bitten, sich etwas zu merken",
+          },
+        },
       },
       view: {
         title: "Dokumente anzeigen & zusammenfassen",
@@ -1584,15 +1610,10 @@ const TRANSLATIONS = {
     memories: {
       title: "Erinnerungen",
       empty:
-        "Bisher gibt es keine Erinnerungen. Wenn Sie jedoch mehr mit dem Chatbot interagieren, werden weitere Erinnerungen erstellt oder",
+        "Noch keine Erinnerungen vorhanden. Bitten Sie den Agenten, sich etwas zu merken, oder",
       empty_cta: "erstellen Sie einen neuen Speicher",
       tab_workspace: "Arbeitsbereich",
       tab_global: "Global",
-      toggle: {
-        label: "Personalisierung aktivieren",
-        description:
-          "Ermöglichen Sie Ihrem Assistenten, Informationen über Sie oder diesen Arbeitsbereich zu speichern und diese Informationen in Gesprächen zu verwenden.",
-      },
       auto_extraction: {
         label: "Automatische Erinnerungen",
         description:

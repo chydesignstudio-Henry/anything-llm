@@ -247,12 +247,6 @@ const TRANSLATIONS = {
           'bus teikiamos atsakomybė <b>tik</b>, jei dokumento kontekstas bus nustatytas. <br />Norėdami naudoti įrankius, jums reikės naudoti "@agent" komandą.',
       },
     },
-    history: {
-      title: "Pokalbių istorija",
-      "desc-start":
-        "Ankstesnių pokalbių skaičius, kuris bus įtrauktas į atsakymo trumpalaikę atmintį.",
-      recommend: "Rekomenduojama 20. ",
-    },
     prompt: {
       title: "Sistemos instrukcija",
       description:
@@ -305,6 +299,21 @@ const TRANSLATIONS = {
       "Atsakymas pasiekė maksimalų išvesties žetonų limitą. Padidinkite modelio maksimalų išvesties žetonų skaičių, kad būtų galimi ilgesni atsakymai.",
     no_response: "Modelis nesugebėjo atsakyti.",
     agent_session_exited: "Jūs baigėte agento seansą.",
+    history_overflow: {
+      title: "Konteksto valdymas",
+      description:
+        "Kas nutinka, kai pokalbis nebetelpa modelio konteksto lange.",
+      compact: {
+        title: "Apibendrinti senesnes žinutes (rekomenduojama)",
+        description:
+          "Senesnės žinutės pakeičiamos santrauka, kaip daro /compact.",
+      },
+      prune: {
+        title: "Praleisti seniausias žinutes",
+        description:
+          "Seniausios žinutės neįtraukiamos į tai, ką gauna modelis. Niekas neapibendrinama.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Vektorių duomenų bazės identifikatorius",
@@ -352,10 +361,25 @@ const TRANSLATIONS = {
       wait: "-- laukiama modelių --",
     },
     skill: {
-      rag: {
-        title: "RAG ir ilgalaikė atmintis",
+      contextSearch: {
+        title: "Konteksto paieška",
         description:
-          "Leidžia agentui naudoti jūsų vietinius dokumentus atsakymams arba prašyti agento „įsiminti“ informaciją ilgalaikei atminties paieškai.",
+          "Leidžia agentui ieškoti jūsų įkeltuose dokumentuose ir atmintyse, kad padėtų atsakyti į užklausą, ir išsaugoti naujas atmintis, kai paprašote.",
+        skills: {
+          "search-documents": {
+            title: "Įkelti dokumentai",
+            description: "Ieškoti darbo zonoje įkeltuose dokumentuose",
+          },
+          "search-memories": {
+            title: "Atmintys",
+            description: "Ieškoti pasaulinėse ir darbo zonos atmintyse",
+          },
+          "save-memory": {
+            title: "Išsaugoti atmintis",
+            description:
+              "Išsaugoti darbo zonos atmintį, kai paprašote agento ką nors prisiminti",
+          },
+        },
       },
       view: {
         title: "Peržiūrėti ir apibendrinti dokumentus",
@@ -1586,15 +1610,10 @@ const TRANSLATIONS = {
     memories: {
       title: "Atmintys",
       empty:
-        "Kol kas nėra jokios atminimo. Kai su chatbotu daugiau bendrausite, atminimas bus užpildytas.",
+        "Kol kas atminčių nėra. Galite paprašyti agento ką nors prisiminti arba",
       empty_cta: "sukurti naują atmintį",
       tab_workspace: "Darbo zona",
       tab_global: "Pasaulinis",
-      toggle: {
-        label: "Aaktyvinkite individualizavimą",
-        description:
-          "Leiskite savo asistentui prisiminti faktus apie jus arba šią darbo vietą ir naudoti juos pokalbiuose.",
-      },
       auto_extraction: {
         label: "Automatinės atminimo saugojimo sistemos",
         description:

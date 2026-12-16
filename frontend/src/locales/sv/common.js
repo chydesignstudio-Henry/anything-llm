@@ -248,12 +248,6 @@ const TRANSLATIONS = {
           "ger svar <b>endast</b> om dokumentkontext hittas.<br />Du behöver använda kommandot @agent för att använda verktyg.",
       },
     },
-    history: {
-      title: "Chatthistorik",
-      "desc-start":
-        "Antalet tidigare chattar som inkluderas i svarets korttidsminne.",
-      recommend: "Rekommenderat: 20. ",
-    },
     prompt: {
       title: "Systemprompt",
       description:
@@ -307,6 +301,21 @@ const TRANSLATIONS = {
       "Svaret uppnådde den maximala tillåtna token-gränsen. Öka modellens maximala antal tillåtna tokens för att möjliggöra längre svar.",
     no_response: "Modellen kunde inte svara.",
     agent_session_exited: "Du avslutade agentsessionen.",
+    history_overflow: {
+      title: "Kontexthantering",
+      description:
+        "Vad som händer när en chatt inte längre ryms i modellens kontextfönster.",
+      compact: {
+        title: "Sammanfatta äldre meddelanden (rekommenderas)",
+        description:
+          "Äldre meddelanden ersätts av en sammanfattning, som /compact gör.",
+      },
+      prune: {
+        title: "Ta bort de äldsta meddelandena",
+        description:
+          "De äldsta meddelandena utelämnas från det modellen får. Inget sammanfattas.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Identifierare för vektordatabas",
@@ -354,10 +363,25 @@ const TRANSLATIONS = {
       wait: "-- väntar på modeller --",
     },
     skill: {
-      rag: {
-        title: "RAG och långtidsminne",
+      contextSearch: {
+        title: "Kontextsökning",
         description:
-          "Låt agenten använda dina lokala dokument för att besvara en fråga eller be agenten att ”komma ihåg” innehåll för hämtning från långtidsminnet.",
+          "Låt agenten söka bland dina inbäddade dokument och minnen för att hjälpa till att besvara en fråga, och spara nya minnen när du ber om det.",
+        skills: {
+          "search-documents": {
+            title: "Inbäddade dokument",
+            description: "Sök i de dokument som är inbäddade i arbetsytan",
+          },
+          "search-memories": {
+            title: "Minnen",
+            description: "Sök bland dina globala minnen och arbetsytans minnen",
+          },
+          "save-memory": {
+            title: "Spara minnen",
+            description:
+              "Spara ett minne i arbetsytan när du ber agenten komma ihåg något",
+          },
+        },
       },
       view: {
         title: "Visa och sammanfatta dokument",
@@ -1841,16 +1865,10 @@ const TRANSLATIONS = {
     },
     memories: {
       title: "Minnen",
-      empty:
-        "Inga minnen ännu. När du använder chattboten kan fler minnen skapas, eller så kan du",
+      empty: "Inga minnen ännu. Be agenten komma ihåg något, eller",
       empty_cta: "skapa ett nytt minne",
       tab_workspace: "Arbetsyta",
       tab_global: "Globalt",
-      toggle: {
-        label: "Aktivera personanpassning",
-        description:
-          "Låt assistenten komma ihåg fakta om dig eller denna arbetsyta och använda dem i samtal",
-      },
       auto_extraction: {
         label: "Automatiska minnen",
         description: "Låt assistenten automatiskt skapa minnen i bakgrunden",

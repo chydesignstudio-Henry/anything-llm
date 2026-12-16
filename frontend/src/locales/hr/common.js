@@ -250,12 +250,6 @@ const TRANSLATIONS = {
           "pružat će odgovore <b>samo</b> ako je pronađen kontekst dokumenta.<br />Morat ćete koristiti naredbu @agent za korištenje alata.",
       },
     },
-    history: {
-      title: "Povijest razgovora",
-      "desc-start":
-        "Broj prethodnih razgovora koji će biti uključeni u kratkotrajnu memoriju odgovora.",
-      recommend: "Preporučeno 20. ",
-    },
     prompt: {
       title: "Sistemski upit",
       description:
@@ -309,6 +303,21 @@ const TRANSLATIONS = {
       "Odgovor je dostigao maksimalni limit za broj tokena. Povećajte maksimalni broj tokena koji model može generirati, kako biste omogućili duže odgovore.",
     no_response: "Model nije uspio odgovoriti.",
     agent_session_exited: "Završili ste sesiju agenta.",
+    history_overflow: {
+      title: "Upravljanje kontekstom",
+      description:
+        "Što se događa kada razgovor više ne stane u kontekstni prozor modela.",
+      compact: {
+        title: "Sažmite starije poruke (preporučeno)",
+        description:
+          "Starije poruke zamjenjuje sažetak, kao što to radi /compact.",
+      },
+      prune: {
+        title: "Izostavite najstarije poruke",
+        description:
+          "Najstarije poruke ne šalju se modelu. Ništa se ne sažima.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Identifikator vektorske baze podataka",
@@ -357,10 +366,26 @@ const TRANSLATIONS = {
       wait: "-- čekanje na modele --",
     },
     skill: {
-      rag: {
-        title: "RAG i dugotrajna memorija",
+      contextSearch: {
+        title: "Pretraživanje konteksta",
         description:
-          'Dopustite agentu da koristi vaše lokalne dokumente za odgovaranje na upit ili zatražite od agenta da "zapamti" dijelove sadržaja za dugotrajno dohvaćanje iz memorije.',
+          "Dopustite agentu da pretražuje vaše ugrađene dokumente i memorije kako bi lakše odgovorio na upit te da sprema nove memorije kada to zatražite.",
+        skills: {
+          "search-documents": {
+            title: "Ugrađeni dokumenti",
+            description: "Pretraži dokumente ugrađene u radni prostor",
+          },
+          "search-memories": {
+            title: "Memorije",
+            description:
+              "Pretraži svoje globalne memorije i memorije radnog prostora",
+          },
+          "save-memory": {
+            title: "Spremi memorije",
+            description:
+              "Spremi memoriju radnog prostora kada zatražite od agenta da nešto zapamti",
+          },
+        },
       },
       view: {
         title: "Prikaz i sažimanje dokumenata",
@@ -1834,16 +1859,10 @@ const TRANSLATIONS = {
     },
     memories: {
       title: "Memorije",
-      empty:
-        "Još nema memorija. Nakon što više interagirate s chatbotom, memorije će se popunjavati ili",
-      empty_cta: "stvori novu memoriju",
+      empty: "Još nema memorija. Zamolite agenta da nešto zapamti ili",
+      empty_cta: "stvorite novu memoriju",
       tab_workspace: "Radni prostor",
       tab_global: "Globalno",
-      toggle: {
-        label: "Omogući personalizaciju",
-        description:
-          "Dopustite svom asistentu da pamti činjenice o vama ili ovom radnom prostoru i koristi ih u razgovorima",
-      },
       auto_extraction: {
         label: "Automatske memorije",
         description: "Neka vaš asistent automatski stvara memorije u pozadini",

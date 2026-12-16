@@ -249,12 +249,6 @@ const TRANSLATIONS = {
           "<b>csak</b> akkor válaszol, ha talál dokumentumkontextust.<br />Az eszközök használatához az @agent parancsot kell használnia.",
       },
     },
-    history: {
-      title: "Csevegési előzmények",
-      "desc-start":
-        "A válasz rövid távú memóriájába bevont korábbi üzenetváltások száma.",
-      recommend: "Ajánlott: 20. ",
-    },
     prompt: {
       title: "Rendszerprompt",
       description:
@@ -307,6 +301,21 @@ const TRANSLATIONS = {
     },
     no_response: "A modell nem tudott válaszolni.",
     agent_session_exited: "Ön befejezte az ügynökmunkamenetet.",
+    history_overflow: {
+      title: "Kontextuskezelés",
+      description:
+        "Mi történik, ha a csevegés már nem fér bele a modell kontextusablakába.",
+      compact: {
+        title: "Régebbi üzenetek összefoglalása (ajánlott)",
+        description:
+          "A régebbi üzenetek helyét összefoglaló veszi át, ahogy a /compact is teszi.",
+      },
+      prune: {
+        title: "A legrégebbi üzenetek elhagyása",
+        description:
+          "A legrégebbi üzeneteket a modell nem kapja meg. Semmi nem kerül összefoglalásra.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Vektoradatbázis-azonosító",
@@ -355,10 +364,25 @@ const TRANSLATIONS = {
       wait: "-- várakozás a modellekre --",
     },
     skill: {
-      rag: {
-        title: "RAG és hosszú távú memória",
+      contextSearch: {
+        title: "Kontextuskeresés",
         description:
-          "Lehetővé teszi, hogy az ügynök a helyi dokumentumait használja a válaszadáshoz, illetve megkérheti, hogy tartalomrészleteket „jegyezzen meg” a hosszú távú memóriában.",
+          "Lehetővé teszi, hogy az ügynök a beágyazott dokumentumokban és az emlékekben keressen, hogy segítsen megválaszolni egy kérdést, és új emlékeket mentsen, ha kéred.",
+        skills: {
+          "search-documents": {
+            title: "Beágyazott dokumentumok",
+            description: "Keresés a munkaterületbe beágyazott dokumentumokban",
+          },
+          "search-memories": {
+            title: "Emlékek",
+            description: "Keresés a globális és a munkaterületi emlékekben",
+          },
+          "save-memory": {
+            title: "Emlékek mentése",
+            description:
+              "Munkaterületi emlék mentése, amikor megkéred az ügynököt, hogy jegyezzen meg valamit",
+          },
+        },
       },
       view: {
         title: "Dokumentumok megtekintése és összefoglalása",
@@ -1855,15 +1879,10 @@ const TRANSLATIONS = {
     memories: {
       title: "Emlékek",
       empty:
-        "Még nincsenek emlékek. Ahogy többet használja a csevegőt, újabb emlékek jönnek létre, vagy",
+        "Még nincsenek emlékek. Kérje meg az ügynököt, hogy jegyezzen meg valamit, vagy",
       empty_cta: "hozzon létre egy új emléket",
       tab_workspace: "Munkaterület",
       tab_global: "Globális",
-      toggle: {
-        label: "Személyre szabás bekapcsolása",
-        description:
-          "Lehetővé teszi, hogy az asszisztens megjegyezzen tényeket Önről vagy erről a munkaterületről, és felhasználja őket a beszélgetésekben",
-      },
       auto_extraction: {
         label: "Automatikus emlékek",
         description:

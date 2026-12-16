@@ -242,12 +242,6 @@ const TRANSLATIONS = {
         title: "Agente",
       },
     },
-    history: {
-      title: "Historial de chat",
-      "desc-start":
-        "El número de chats anteriores que se incluirán en la memoria a corto plazo de la respuesta.",
-      recommend: "Recomendado 20.",
-    },
     prompt: {
       title: "Prompt del sistema",
       description:
@@ -301,6 +295,21 @@ const TRANSLATIONS = {
       "La respuesta alcanzó el límite máximo de tokens de salida. Aumente el número máximo de tokens de salida del modelo para permitir respuestas más largas.",
     no_response: "El modelo no pudo responder.",
     agent_session_exited: "Has finalizado la sesión del agente.",
+    history_overflow: {
+      title: "Gestión del contexto",
+      description:
+        "Qué ocurre cuando un chat ya no cabe en la ventana de contexto del modelo.",
+      compact: {
+        title: "Resumir los mensajes antiguos (recomendado)",
+        description:
+          "Los mensajes antiguos se sustituyen por un resumen, como hace /compact.",
+      },
+      prune: {
+        title: "Descartar los mensajes más antiguos",
+        description:
+          "Los mensajes más antiguos no se envían al modelo. No se resume nada.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Identificador de la base de datos vectorial",
@@ -350,10 +359,27 @@ const TRANSLATIONS = {
       wait: "-- esperando modelos --",
     },
     skill: {
-      rag: {
-        title: "RAG y memoria a largo plazo",
+      contextSearch: {
+        title: "Búsqueda de contexto",
         description:
-          'Permite que el agente aproveche tus documentos locales para responder una consulta o pídele al agente que "recuerde" fragmentos de contenido para la recuperación de memoria a largo plazo.',
+          "Permite que el agente busque en tus documentos incrustados y en tus recuerdos para ayudar a responder una consulta, y que guarde recuerdos nuevos cuando se lo pidas.",
+        skills: {
+          "search-documents": {
+            title: "Documentos incrustados",
+            description:
+              "Busca en los documentos incrustados en el espacio de trabajo",
+          },
+          "search-memories": {
+            title: "Recuerdos",
+            description:
+              "Busca en tus recuerdos globales y en los del espacio de trabajo",
+          },
+          "save-memory": {
+            title: "Guardar recuerdos",
+            description:
+              "Guarda un recuerdo del espacio de trabajo cuando le pides al agente que recuerde algo",
+          },
+        },
       },
       view: {
         title: "Ver y resumir documentos",
@@ -601,7 +627,7 @@ const TRANSLATIONS = {
       outlook: {
         title: "Conector de Outlook",
         description:
-          "Permita que su agente interactúe con Microsoft Outlook: buscar correos electrónicos, leer hilos, redactar borradores, enviar correos electrónicos y administrar su bandeja de entrada a través de la API de Microsoft Graph. Consulte la documentación.",
+          "Permita que su agente interactúe con Microsoft Outlook: buscar correos electrónicos, leer hilos, redactar borradores, enviar correos electrónicos y administrar su bandeja de entrada a través de la API de Microsoft Graph. <a>Consulte la documentación</a>.",
         multiUserWarning:
           "La integración con Outlook no está disponible en el modo multiusuario por razones de seguridad. Para utilizar esta función, por favor, desactive el modo multiusuario.",
         configuration: "Configuración de Outlook",
@@ -1595,15 +1621,10 @@ const TRANSLATIONS = {
     memories: {
       title: "Recuerdos",
       empty:
-        "Hasta ahora, no hay recuerdos registrados. Sin embargo, a medida que interactúes más con el chatbot, se crearán nuevos recuerdos.",
+        "Todavía no hay recuerdos. Puedes pedirle al agente que recuerde algo o",
       empty_cta: "crear un nuevo recuerdo",
       tab_workspace: "Espacio de trabajo",
       tab_global: "Global",
-      toggle: {
-        label: "Habilitar la personalización",
-        description:
-          "Permita que su asistente recuerde datos sobre usted o sobre este entorno de trabajo y los utilice en las conversaciones.",
-      },
       auto_extraction: {
         label: "Memorias automáticas",
         description:

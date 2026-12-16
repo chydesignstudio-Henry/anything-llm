@@ -17,6 +17,7 @@ const {
   validRoleSelection,
   canModifyAdmin,
   validCanModify,
+  canIssueInvite,
 } = require("../utils/helpers/admin");
 const { reqBody, userFromSession, safeJsonParse } = require("../utils/http");
 const {
@@ -179,9 +180,12 @@ function adminEndpoints(app) {
   app.get(
     "/admin/invites",
     [validatedRequest, strictPermissionValid(PERMISSIONS.invitesManage)],
-    async (_request, response) => {
+    async (request, response) => {
       try {
+        const user = await userFromSession(request, response);
         const invites = await Invite.whereWithUsers();
+        for (const invite of invites)
+          if (!(await canIssueInvite(user, invite))) invite.code = null;
         response.status(200).json({ invites });
       } catch (e) {
         console.error(e);
@@ -235,7 +239,7 @@ function adminEndpoints(app) {
         await EventLogs.logEvent(
           "invite_created",
           {
-            inviteCode: invite.code,
+            inviteId: invite.id,
             createdBy: response.locals?.user?.username,
           },
           response.locals?.user?.id
@@ -556,6 +560,9 @@ function adminEndpoints(app) {
             case "disabled_agent_skills":
               requestedSettings[label] = safeJsonParse(setting?.value, []);
               break;
+            case "disabled_context_search_skills":
+              requestedSettings[label] = safeJsonParse(setting?.value, []);
+              break;
             case "disabled_filesystem_skills":
               requestedSettings[label] = safeJsonParse(setting?.value, []);
               break;
@@ -589,11 +596,8 @@ function adminEndpoints(app) {
               requestedSettings[label] =
                 await SystemSettings.getValueOrFallback({ label }, null);
               break;
-            case "memory_enabled":
-              requestedSettings[label] = setting?.value || "false";
-              break;
             case "memory_auto_extraction":
-              requestedSettings[label] = setting?.value ?? "true";
+              requestedSettings[label] = setting?.value ?? "false";
               break;
             default:
               break;

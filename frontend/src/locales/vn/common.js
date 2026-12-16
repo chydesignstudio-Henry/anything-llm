@@ -204,12 +204,6 @@ const TRANSLATIONS = {
         title: "Đại lý",
       },
     },
-    history: {
-      title: "Lịch sử Trò chuyện",
-      "desc-start":
-        "Số lượng cuộc trò chuyện trước đó sẽ được bao gồm trong bộ nhớ ngắn hạn của phản hồi.",
-      recommend: "Khuyến nghị 20. ",
-    },
     prompt: {
       title: "Prompt",
       description:
@@ -262,6 +256,21 @@ const TRANSLATIONS = {
       "Câu trả lời đã đạt đến giới hạn số lượng token tối đa. Tăng giới hạn số lượng token tối đa cho mô hình để cho phép câu trả lời dài hơn.",
     no_response: "Mô hình không thể phản hồi.",
     agent_session_exited: "Bạn đã kết thúc phiên tác tử.",
+    history_overflow: {
+      title: "Quản lý ngữ cảnh",
+      description:
+        "Điều xảy ra khi cuộc trò chuyện không còn vừa với cửa sổ ngữ cảnh của mô hình.",
+      compact: {
+        title: "Tóm tắt các tin nhắn cũ (khuyến nghị)",
+        description:
+          "Các tin nhắn cũ được thay bằng bản tóm tắt, giống như lệnh /compact.",
+      },
+      prune: {
+        title: "Bỏ các tin nhắn cũ nhất",
+        description:
+          "Các tin nhắn cũ nhất không được gửi cho mô hình. Không có gì được tóm tắt.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Định danh cơ sở dữ liệu vector",
@@ -309,10 +318,27 @@ const TRANSLATIONS = {
       wait: "-- đang chờ mô hình --",
     },
     skill: {
-      rag: {
-        title: "RAG & bộ nhớ dài hạn",
+      contextSearch: {
+        title: "Tìm kiếm ngữ cảnh",
         description:
-          'Cho phép agent sử dụng tài liệu cục bộ của bạn để trả lời truy vấn hoặc yêu cầu agent "ghi nhớ" các phần nội dung để truy xuất bộ nhớ dài hạn.',
+          "Cho phép agent tìm kiếm trong các tài liệu đã nhúng và kỷ niệm của bạn để hỗ trợ trả lời truy vấn, đồng thời lưu kỷ niệm mới khi bạn yêu cầu.",
+        skills: {
+          "search-documents": {
+            title: "Tài liệu đã nhúng",
+            description:
+              "Tìm kiếm trong các tài liệu được nhúng trong không gian làm việc",
+          },
+          "search-memories": {
+            title: "Kỷ niệm",
+            description:
+              "Tìm kiếm kỷ niệm toàn cầu và kỷ niệm của không gian làm việc",
+          },
+          "save-memory": {
+            title: "Lưu kỷ niệm",
+            description:
+              "Lưu một kỷ niệm của không gian làm việc khi bạn nhờ agent ghi nhớ điều gì đó",
+          },
+        },
       },
       view: {
         title: "Xem & tóm tắt tài liệu",
@@ -348,7 +374,7 @@ const TRANSLATIONS = {
         readActions: "Đọc hành động",
         writeActions: "Các hành động",
         warning:
-          "Việc truy cập hệ thống tệp có thể gây nguy hiểm vì nó có thể sửa đổi hoặc xóa các tệp. Vui lòng tham khảo tài liệu <a> trước khi kích hoạt.",
+          "Việc truy cập hệ thống tệp có thể gây nguy hiểm vì nó có thể sửa đổi hoặc xóa các tệp. Vui lòng tham khảo <a>tài liệu</a> trước khi kích hoạt.",
         skills: {
           "read-text-file": {
             title: "Đọc tệp",
@@ -431,7 +457,7 @@ const TRANSLATIONS = {
       gmail: {
         title: "Kết nối GMail",
         description:
-          "Cho phép đại lý của bạn tương tác với Gmail – tìm kiếm email, đọc các cuộc trò chuyện, soạn thảo bản nháp, gửi email và quản lý hộp thư. Đọc tài liệu hướng dẫn<a>.",
+          "Cho phép đại lý của bạn tương tác với Gmail – tìm kiếm email, đọc các cuộc trò chuyện, soạn thảo bản nháp, gửi email và quản lý hộp thư. <a>Đọc tài liệu hướng dẫn</a>.",
         multiUserWarning:
           "Tính năng tích hợp với Gmail không khả dụng trong chế độ nhiều người dùng vì lý do bảo mật. Vui lòng tắt chế độ nhiều người dùng để sử dụng tính năng này.",
         configuration: "Cấu hình Gmail",
@@ -550,7 +576,7 @@ const TRANSLATIONS = {
       outlook: {
         title: "Kết nối Outlook",
         description:
-          "Cho phép đại lý của bạn tương tác với Microsoft Outlook – tìm kiếm email, đọc các cuộc thảo luận, soạn thảo bản nháp, gửi email và quản lý hộp thư đến thông qua Microsoft Graph API. Đọc tài liệu hướng dẫn <a>.",
+          "Cho phép đại lý của bạn tương tác với Microsoft Outlook – tìm kiếm email, đọc các cuộc thảo luận, soạn thảo bản nháp, gửi email và quản lý hộp thư đến thông qua Microsoft Graph API. <a>Đọc tài liệu hướng dẫn</a>.",
         multiUserWarning:
           "Tính năng tích hợp với Outlook không khả dụng trong chế độ nhiều người dùng vì lý do bảo mật. Vui lòng tắt chế độ nhiều người dùng để sử dụng tính năng này.",
         configuration: "Cấu hình Outlook",
@@ -1390,16 +1416,10 @@ const TRANSLATIONS = {
     sub_skills: "Kỹ năng chuyên môn",
     memories: {
       title: "Những kỷ niệm",
-      empty:
-        "Hiện tại chưa có thông tin nào. Sau khi bạn tương tác với chatbot, các thông tin sẽ dần được điền vào.",
+      empty: "Chưa có kỷ niệm nào. Hãy nhờ agent ghi nhớ điều gì đó, hoặc",
       empty_cta: "tạo ra một ký ức mới",
       tab_workspace: "Không gian làm việc",
       tab_global: "Toàn cầu",
-      toggle: {
-        label: "Kích hoạt tùy chỉnh",
-        description:
-          "Cho phép trợ lý của bạn nhớ lại thông tin về bạn hoặc không gian làm việc này và sử dụng chúng trong các cuộc trò chuyện.",
-      },
       auto_extraction: {
         label: "Nhớ ôtô",
         description:

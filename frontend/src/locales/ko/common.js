@@ -237,11 +237,6 @@ const TRANSLATIONS = {
         title: "에이전트",
       },
     },
-    history: {
-      title: "채팅 기록",
-      "desc-start": "응답의 단기 메모리에 포함될 이전 채팅의 수입니다.",
-      recommend: "추천 20개 ",
-    },
     prompt: {
       title: "시스템 프롬프트",
       description:
@@ -293,6 +288,20 @@ const TRANSLATIONS = {
       "응답이 최대 출력 토큰 제한에 도달했습니다. 모델의 최대 출력 토큰 수를 늘려 더 긴 답변을 생성할 수 있도록 합니다.",
     no_response: "모델이 응답하지 못했습니다.",
     agent_session_exited: "에이전트 세션을 종료했습니다.",
+    history_overflow: {
+      title: "컨텍스트 관리",
+      description:
+        "채팅이 모델의 컨텍스트 창에 더 이상 들어가지 않을 때 어떻게 처리할지 정합니다.",
+      compact: {
+        title: "이전 메시지 요약 (권장)",
+        description: "/compact처럼 이전 메시지를 요약으로 대체합니다.",
+      },
+      prune: {
+        title: "가장 오래된 메시지 제외",
+        description:
+          "가장 오래된 메시지는 모델에 전달되지 않습니다. 요약은 하지 않습니다.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "벡터 데이터베이스 식별자",
@@ -340,10 +349,25 @@ const TRANSLATIONS = {
       wait: "-- 모델 기다리는 중 --",
     },
     skill: {
-      rag: {
-        title: "RAG와 장기 메모리",
+      contextSearch: {
+        title: "문맥 검색",
         description:
-          '에이전트가 제공된 문서를 활용하여 쿼리에 답변하거나 에이전트에게 "기억"할 내용을 요청하여 장기 메모리 검색을 허용합니다.',
+          "에이전트가 임베딩된 문서와 추억을 검색해 쿼리에 답하는 데 도움이 되고, 요청 시 새 추억을 저장할 수 있도록 합니다.",
+        skills: {
+          "search-documents": {
+            title: "임베딩된 문서",
+            description: "업무 공간에 임베딩된 문서를 검색합니다",
+          },
+          "search-memories": {
+            title: "추억",
+            description: "글로벌 추억과 업무 공간 추억을 검색합니다",
+          },
+          "save-memory": {
+            title: "추억 저장",
+            description:
+              "에이전트에게 무언가를 기억하라고 요청하면 업무 공간 추억을 저장합니다",
+          },
+        },
       },
       view: {
         title: "문서 보기 및 요약",
@@ -1522,15 +1546,10 @@ const TRANSLATIONS = {
     memories: {
       title: "추억",
       empty:
-        "현재까지 기억은 없습니다. 하지만 챗봇과 상호 작용하면 점차 기억이 채워질 것입니다.",
-      empty_cta: "새로운 기억을 만들다",
+        "아직 기억이 없습니다. 에이전트에게 무언가를 기억하도록 요청하거나",
+      empty_cta: "새로운 기억을 만들어 보세요",
       tab_workspace: "업무 공간",
       tab_global: "글로벌",
-      toggle: {
-        label: "개인 맞춤 설정 활성화",
-        description:
-          "조수에게 당신이나 이 업무 공간에 대한 정보를 기억하도록 하고, 대화에서 활용하도록 하세요.",
-      },
       auto_extraction: {
         label: "자동으로 기록된 기억",
         description: "비서에게 자동으로 추억을 저장하도록 설정하세요.",

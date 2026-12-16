@@ -238,11 +238,6 @@ const TRANSLATIONS = {
         title: "Esindaja",
       },
     },
-    history: {
-      title: "Vestlusajalugu",
-      "desc-start": "Eelmiste sõnumite arv, mis kaasatakse vastuse lühimällu.",
-      recommend: "Soovitatav 20. ",
-    },
     prompt: {
       title: "Süsteemprompt",
       description:
@@ -295,6 +290,21 @@ const TRANSLATIONS = {
       "Vastus jõudis maksimaalse väljundtokenite piirini. Pikemate vastuste lubamiseks suurendage mudeli maksimaalset väljundtokenite arvu.",
     no_response: "Mudel ei suutnud vastata.",
     agent_session_exited: "Lõpetasite agendi seansi.",
+    history_overflow: {
+      title: "Konteksti haldus",
+      description:
+        "Mis juhtub, kui vestlus ei mahu enam mudeli kontekstiaknasse.",
+      compact: {
+        title: "Võta vanemad sõnumid kokku (soovitatav)",
+        description:
+          "Vanemad sõnumid asendatakse kokkuvõttega, nagu teeb /compact.",
+      },
+      prune: {
+        title: "Jäta vanimad sõnumid välja",
+        description:
+          "Vanimaid sõnumeid mudelile ei anta. Midagi ei võeta kokku.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Vektoriandmebaasi identifikaator",
@@ -340,10 +350,25 @@ const TRANSLATIONS = {
       wait: "-- laadib mudeleid --",
     },
     skill: {
-      rag: {
-        title: "RAG ja pikaajaline mälu",
+      contextSearch: {
+        title: "Konteksti otsing",
         description:
-          'Lubab agendil kasutada kohalikke dokumente vastamiseks või "meelde jätmiseks".',
+          "Lubab agendil otsida teie põimitud dokumentidest ja mälestustest, et aidata päringule vastata, ning salvestada uusi mälestusi, kui seda palute.",
+        skills: {
+          "search-documents": {
+            title: "Põimitud dokumendid",
+            description: "Otsi tööruumi põimitud dokumentidest",
+          },
+          "search-memories": {
+            title: "Mälestused",
+            description: "Otsi oma globaalsetest ja tööruumi mälestustest",
+          },
+          "save-memory": {
+            title: "Salvesta mälestusi",
+            description:
+              "Salvesta tööruumi mälestus, kui palute agendil midagi meeles pidada",
+          },
+        },
       },
       view: {
         title: "Vaata ja kokkuvõtlikusta dokumente",
@@ -1521,16 +1546,10 @@ const TRANSLATIONS = {
     sub_skills: "Alamspetsid",
     memories: {
       title: "Mälestused",
-      empty:
-        "Hetkel pole veel mälestusi. Kui sa chatbotiga rohkem interakteerud, siis mälestused hakkavad täituma.",
+      empty: "Mälestusi pole veel. Palu agendil midagi meeles pidada või",
       empty_cta: "loo uus mälestus",
       tab_workspace: "Tööruum",
       tab_global: "Globaalne",
-      toggle: {
-        label: "Aktiveeri isikupärastamine",
-        description:
-          "Lase oma assistendil meeles pidada fakte sinust või sellest tööruumist ning kasutada neid vestluses.",
-      },
       auto_extraction: {
         label: "Automaatne mälestuste salvestamine",
         description: "Las teie abistaja automaatselt loob mälestusi taustal.",

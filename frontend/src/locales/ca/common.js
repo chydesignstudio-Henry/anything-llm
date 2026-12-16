@@ -250,12 +250,6 @@ const TRANSLATIONS = {
           "proporcionarà respostes <b>només</b> si es troba context del document.<br />Hauràs d'usar l'ordre @agent per fer servir eines.",
       },
     },
-    history: {
-      title: "Historial de xat",
-      "desc-start":
-        "El nombre de xats anteriors que s'inclouran a la memòria a curt termini de la resposta.",
-      recommend: "Se'n recomanen 20. ",
-    },
     prompt: {
       title: "Missatge del sistema",
       description:
@@ -309,6 +303,21 @@ const TRANSLATIONS = {
       "La resposta ha arribat al límit de tokens de sortida. Augmenta el nombre màxim de tokens de sortida del model per permetre respostes més llargues.",
     no_response: "El model no ha pogut respondre.",
     agent_session_exited: "Has finalitzat la sessió de l'agent.",
+    history_overflow: {
+      title: "Gestió del context",
+      description:
+        "Què passa quan un xat ja no cap a la finestra de context del model.",
+      compact: {
+        title: "Resumeix els missatges antics (recomanat)",
+        description:
+          "Els missatges antics se substitueixen per un resum, com fa /compact.",
+      },
+      prune: {
+        title: "Descarta els missatges més antics",
+        description:
+          "Els missatges més antics no s'envien al model. No es resumeix res.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Identificador de la base de dades vectorial",
@@ -358,10 +367,26 @@ const TRANSLATIONS = {
       wait: "-- esperant models --",
     },
     skill: {
-      rag: {
-        title: "RAG i memòria a llarg termini",
+      contextSearch: {
+        title: "Cerca de context",
         description:
-          "Permet que l'agent aprofiti els teus documents locals per respondre una consulta o demana a l'agent que \"recordi\" fragments de contingut per a la recuperació de memòria a llarg termini.",
+          "Permet que l'agent cerqui als documents incrustats i als records per ajudar a respondre una consulta, i que desi records nous quan ho demanis.",
+        skills: {
+          "search-documents": {
+            title: "Documents incrustats",
+            description: "Cerca als documents incrustats a l'espai de treball",
+          },
+          "search-memories": {
+            title: "Records",
+            description:
+              "Cerca als records globals i als de l'espai de treball",
+          },
+          "save-memory": {
+            title: "Desa records",
+            description:
+              "Desa un record de l'espai de treball quan demanes a l'agent que recordi alguna cosa",
+          },
+        },
       },
       view: {
         title: "Visualitza i resumeix documents",
@@ -1674,15 +1699,10 @@ const TRANSLATIONS = {
     memories: {
       title: "Records",
       empty:
-        "Aquesta és la primera interacció. Amb més interaccions amb el bot, es podran afegir més records.",
+        "Encara no hi ha records. Pots demanar a l'agent que recordi alguna cosa o",
       empty_cta: "crear un nou record",
       tab_workspace: "Espai de treball",
       tab_global: "Global",
-      toggle: {
-        label: "Activar la personalització",
-        description:
-          "Permeteu que el vostre assistent recordi fets sobre vosaltres o sobre aquest espai de treball i els utilitzi en les converses.",
-      },
       auto_extraction: {
         label: "Memòries automàtiques",
         description:

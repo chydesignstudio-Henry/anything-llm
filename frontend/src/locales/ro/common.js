@@ -242,12 +242,6 @@ const TRANSLATIONS = {
         title: "Agent",
       },
     },
-    history: {
-      title: "Istoric chat",
-      "desc-start":
-        "Numărul conversațiilor anterioare care vor fi incluse în memoria pe termen scurt a răspunsului.",
-      recommend: "Recomandat: 20.",
-    },
     prompt: {
       title: "System Prompt",
       description:
@@ -299,6 +293,21 @@ const TRANSLATIONS = {
       "Răspunsul a atins limita maximă de token-uri pentru ieșire. Crește numărul maxim de token-uri pe care modelul le poate genera, pentru a permite răspunsuri mai lungi.",
     no_response: "Modelul nu a putut răspunde.",
     agent_session_exited: "Ați încheiat sesiunea agentului.",
+    history_overflow: {
+      title: "Gestionarea contextului",
+      description:
+        "Ce se întâmplă atunci când o conversație nu mai încape în fereastra de context a modelului.",
+      compact: {
+        title: "Rezumă mesajele mai vechi (recomandat)",
+        description:
+          "Mesajele mai vechi sunt înlocuite cu un rezumat, așa cum face /compact.",
+      },
+      prune: {
+        title: "Elimină cele mai vechi mesaje",
+        description:
+          "Cele mai vechi mesaje nu sunt trimise modelului. Nimic nu este rezumat.",
+      },
+    },
   },
   vector: {
     title: "Baza de date vectorială",
@@ -743,16 +752,10 @@ const TRANSLATIONS = {
     sub_skills: "Abilități specifice",
     memories: {
       title: "Amintiri",
-      empty:
-        "Până acum, nu există nicio amintire. După ce interacționați mai mult cu chatbot-ul, veți începe să aveți mai multe amintiri.",
+      empty: "Încă nu există amintiri. Cere agentului să țină minte ceva sau",
       empty_cta: "crează o nouă amintire",
       tab_workspace: "Spațiu de lucru",
       tab_global: "Global",
-      toggle: {
-        label: "Activează personalizarea",
-        description:
-          "Permite-i asistentului tău să reamintească informații despre tine sau despre acest spațiu de lucru și să le folosească în conversații.",
-      },
       auto_extraction: {
         label: "Amintiri automate",
         description:
@@ -980,10 +983,26 @@ const TRANSLATIONS = {
       wait: "-- se așteaptă modele --",
     },
     skill: {
-      rag: {
-        title: "RAG & memorie pe termen lung",
+      contextSearch: {
+        title: "Căutare în context",
         description:
-          "Permite agentului să valorifice documentele dumneavoastră locale pentru a răspunde la o interogare sau cereți-i agentului să „rețină” fragmente de conținut pentru a le putea recupera ulterior din memoria pe termen lung.",
+          "Permite agentului să caute în documentele încorporate și în amintirile tale pentru a ajuta la răspunsul la o interogare și să salveze amintiri noi atunci când îi ceri.",
+        skills: {
+          "search-documents": {
+            title: "Documente încorporate",
+            description: "Caută în documentele încorporate în spațiul de lucru",
+          },
+          "search-memories": {
+            title: "Amintiri",
+            description:
+              "Caută în amintirile tale globale și în cele ale spațiului de lucru",
+          },
+          "save-memory": {
+            title: "Salvează amintiri",
+            description:
+              "Salvează o amintire a spațiului de lucru atunci când ceri agentului să țină minte ceva",
+          },
+        },
       },
       view: {
         title: "Vizualizează & rezumă documente",
@@ -1020,7 +1039,7 @@ const TRANSLATIONS = {
         readActions: "Cite",
         writeActions: "Acțiuni",
         warning:
-          "Accesul la sistemul de fișiere poate fi periculos, deoarece poate modifica sau șterge fișiere. Vă rugăm să consultați documentația <a>înainte de a-l activa.",
+          "Accesul la sistemul de fișiere poate fi periculos, deoarece poate modifica sau șterge fișiere. Vă rugăm să consultați <a>documentația</a> înainte de a-l activa.",
         skills: {
           "read-text-file": {
             title: "Citește fișierul",
@@ -1102,7 +1121,7 @@ const TRANSLATIONS = {
       gmail: {
         title: "Conectorul GMail",
         description:
-          "Permite-i agentului tău să interacționeze cu Gmail: caută e-mailuri, citește conversații, redactează proiecte, trimite e-mailuri și gestionează folderul tău de e-mail. Consultă documentația disponibilă aici.",
+          "Permite-i agentului tău să interacționeze cu Gmail: caută e-mailuri, citește conversații, redactează proiecte, trimite e-mailuri și gestionează folderul tău de e-mail. <a>Consultă documentația disponibilă aici</a>.",
         multiUserWarning:
           "Integrarea cu Gmail nu este disponibilă în modul multi-utilizator, din motive de securitate. Vă rugăm să dezactivați modul multi-utilizator pentru a utiliza această funcție.",
         configuration: "Configurarea contului Gmail",
@@ -1225,7 +1244,7 @@ const TRANSLATIONS = {
       outlook: {
         title: "Conector Outlook",
         description:
-          "Permiteți-i agentului dumneavoastră să interacționeze cu Microsoft Outlook – să caute e-mailuri, să citească conversații, să redacteze proiecte, să trimită e-mailuri și să gestioneze folderul de intrare, folosind Microsoft Graph API. Consultați documentația aici.",
+          "Permiteți-i agentului dumneavoastră să interacționeze cu Microsoft Outlook – să caute e-mailuri, să citească conversații, să redacteze proiecte, să trimită e-mailuri și să gestioneze folderul de intrare, folosind Microsoft Graph API. <a>Consultați documentația aici</a>.",
         multiUserWarning:
           "Integrarea cu Outlook nu este disponibilă în modul pentru utilizatori multipli, din motive de securitate. Vă rugăm să dezactivați modul pentru utilizatori multipli pentru a utiliza această funcție.",
         configuration: "Configurarea Outlook-ului",
@@ -1329,7 +1348,7 @@ const TRANSLATIONS = {
       googleCalendar: {
         title: "Conector Google Calendar",
         description:
-          "Permite-ți agentului să interacționeze cu Google Calendar – vizualizează calendare, obține evenimente, creează și actualizează evenimente, și gestionează răspunsurile la invitații. Consultă documentația<a>.",
+          "Permite-ți agentului să interacționeze cu Google Calendar – vizualizează calendare, obține evenimente, creează și actualizează evenimente, și gestionează răspunsurile la invitații. <a>Consultă documentația</a>.",
         multiUserWarning:
           "Integrarea cu Google Calendar nu este disponibilă în modul multi-utilizator, din motive de securitate. Vă rugăm să dezactivați modul multi-utilizator pentru a utiliza această funcție.",
         configuration: "Configurarea calendarului Google",

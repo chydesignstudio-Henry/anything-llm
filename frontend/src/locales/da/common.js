@@ -205,12 +205,6 @@ const TRANSLATIONS = {
         title: "Mæglersk",
       },
     },
-    history: {
-      title: "Chat-historik",
-      "desc-start":
-        "Antallet af tidligere chats, der vil blive inkluderet i svarens korttidshukommelse.",
-      recommend: "Anbefal 20. ",
-    },
     prompt: {
       title: "Prompt",
       description:
@@ -265,6 +259,21 @@ const TRANSLATIONS = {
       "Svaret nåede det maksimale tilladte antal tokens. Øg modellens maksimale antal tokens, så svaret kan være længere.",
     no_response: "Modellen kunne ikke svare.",
     agent_session_exited: "Du afsluttede agent-sessionen.",
+    history_overflow: {
+      title: "Konteksthåndtering",
+      description:
+        "Hvad der sker, når en chat ikke længere kan være i modellens kontekstvindue.",
+      compact: {
+        title: "Opsummer ældre beskeder (anbefalet)",
+        description:
+          "Ældre beskeder erstattes af en opsummering, ligesom /compact gør.",
+      },
+      prune: {
+        title: "Fjern de ældste beskeder",
+        description:
+          "De ældste beskeder udelades fra det, modellen får. Intet opsummeres.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Identifikator for vektordatabase",
@@ -312,10 +321,27 @@ const TRANSLATIONS = {
       wait: "-- venter på modeller --",
     },
     skill: {
-      rag: {
-        title: "RAG & langtidshukommelse",
+      contextSearch: {
+        title: "Kontekstsøgning",
         description:
-          'Giv agenten mulighed for at udnytte dine lokale dokumenter til at besvare en forespørgsel eller få agenten til at "huske" dele af indhold for langtidshukommelse.',
+          "Giv agenten mulighed for at søge i dine indlejrede dokumenter og erindringer for at hjælpe med at besvare en forespørgsel og gemme nye erindringer, når du beder om det.",
+        skills: {
+          "search-documents": {
+            title: "Indlejrede dokumenter",
+            description:
+              "Søg i de dokumenter, der er indlejret i arbejdsområdet",
+          },
+          "search-memories": {
+            title: "Erindringer",
+            description:
+              "Søg i dine globale erindringer og erindringer i arbejdsområdet",
+          },
+          "save-memory": {
+            title: "Gem erindringer",
+            description:
+              "Gem en erindring i arbejdsområdet, når du beder agenten om at huske noget",
+          },
+        },
       },
       view: {
         title: "Se og opsummér dokumenter",
@@ -552,7 +578,7 @@ const TRANSLATIONS = {
       outlook: {
         title: "Outlook-forbindelse",
         description:
-          "Giv din agent mulighed for at interagere med Microsoft Outlook – søg efter e-mails, læs samtaler, oprette udkast, sende e-mails og administrer din indbakke via Microsoft Graph API. Se dokumentationen her: <a>.",
+          "Giv din agent mulighed for at interagere med Microsoft Outlook – søg efter e-mails, læs samtaler, oprette udkast, sende e-mails og administrer din indbakke via Microsoft Graph API. <a>Se dokumentationen her</a>.",
         multiUserWarning:
           "Integration med Outlook er ikke tilgængelig i multi-bruger-tilstand af sikkerhedsmæssige årsager. For at bruge denne funktion, bedes du deaktivere multi-bruger-tilstanden.",
         configuration: "Outlook-konfiguration",
@@ -1391,16 +1417,10 @@ const TRANSLATIONS = {
     sub_skills: "Specifikke færdigheder",
     memories: {
       title: "Erindringer",
-      empty:
-        "Indtil videre er der ingen minder. Når du interagerer med chatbotten, vil der gradvist opstå flere minder.",
+      empty: "Der er ingen minder endnu. Bed agenten om at huske noget, eller",
       empty_cta: "opret et nyt minde",
       tab_workspace: "Arbejdsområde",
       tab_global: "Global",
-      toggle: {
-        label: "Aktiver personlig tilpasning",
-        description:
-          "Lad din assistent huske fakta om dig eller dette arbejdsområde, og brug dem i samtaler.",
-      },
       auto_extraction: {
         label: "Automatisk hukommelse",
         description:

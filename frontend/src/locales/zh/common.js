@@ -234,11 +234,6 @@ const TRANSLATIONS = {
         title: "代理",
       },
     },
-    history: {
-      title: "聊天历史记录",
-      "desc-start": "将包含在响应的短期记忆中的先前聊天的数量。",
-      recommend: "推荐 20。",
-    },
     prompt: {
       title: "系统提示词",
       description:
@@ -289,6 +284,18 @@ const TRANSLATIONS = {
       "回复已达到最大输出 token 限制。增加模型的最大输出 token 数量，以便生成更长的回复。",
     no_response: "模型未能响应。",
     agent_session_exited: "你已结束智能体会话。",
+    history_overflow: {
+      title: "上下文管理",
+      description: "当聊天内容超出模型的上下文窗口时，系统如何处理。",
+      compact: {
+        title: "总结较早的消息（推荐）",
+        description: "较早的消息将被摘要取代，与 /compact 的效果相同。",
+      },
+      prune: {
+        title: "丢弃最早的消息",
+        description: "最早的消息不会提供给模型，也不会生成总结。",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "向量数据库标识符",
@@ -333,10 +340,24 @@ const TRANSLATIONS = {
       wait: "-- 等待模型 --",
     },
     skill: {
-      rag: {
-        title: "检索增强生成和长期记忆",
+      contextSearch: {
+        title: "上下文搜索",
         description:
-          '允许代理利用你的本地文档来回答查询，或要求代理"记住"长期记忆检索的内容片段。',
+          "允许代理搜索已嵌入的文档和回忆以帮助回答查询，并在您要求时保存新的回忆。",
+        skills: {
+          "search-documents": {
+            title: "已嵌入的文档",
+            description: "搜索工作空间中已嵌入的文档",
+          },
+          "search-memories": {
+            title: "回忆",
+            description: "搜索您的全球回忆和工作空间回忆",
+          },
+          "save-memory": {
+            title: "保存回忆",
+            description: "当您要求代理记住某事时，保存一条工作空间回忆",
+          },
+        },
       },
       view: {
         title: "查看和总结文档",
@@ -446,7 +467,7 @@ const TRANSLATIONS = {
       gmail: {
         title: "Gmail 连接器",
         description:
-          "让您的代理能够与Gmail互动：搜索邮件、阅读邮件线程、撰写草稿、发送邮件以及管理您的收件箱。请参考相关文档。",
+          "让您的代理能够与Gmail互动：搜索邮件、阅读邮件线程、撰写草稿、发送邮件以及管理您的收件箱。请参考<a>相关文档</a>。",
         multiUserWarning:
           "为了安全原因，在多用户模式下无法使用 Gmail 集成功能。请先禁用多用户模式，然后才能使用此功能。",
         configuration: "Gmail 设置",
@@ -558,7 +579,7 @@ const TRANSLATIONS = {
       outlook: {
         title: "Outlook 连接器",
         description:
-          "让您的代理通过 Microsoft Graph API 与 Microsoft Outlook 交互——搜索邮件、阅读邮件线程、撰写草稿、发送邮件以及管理您的收件箱。请查阅相关文档。",
+          "让您的代理通过 Microsoft Graph API 与 Microsoft Outlook 交互——搜索邮件、阅读邮件线程、撰写草稿、发送邮件以及管理您的收件箱。请查阅<a>相关文档</a>。",
         multiUserWarning:
           "由于安全原因，在多用户模式下无法使用 Outlook 集成功能。请先关闭多用户模式，然后再使用此功能。",
         configuration: "Outlook 设置",
@@ -649,7 +670,7 @@ const TRANSLATIONS = {
       googleCalendar: {
         title: "Google 日历连接器",
         description:
-          "让您的代理能够与 Google 日历互动：查看日历、获取活动、创建和更新活动，以及管理确认回复。请参考相关文档。",
+          "让您的代理能够与 Google 日历互动：查看日历、获取活动、创建和更新活动，以及管理确认回复。请参考<a>相关文档</a>。",
         multiUserWarning:
           "由于安全原因，在多用户模式下无法使用 Google 日历集成功能。请先禁用多用户模式，然后再使用此功能。",
         configuration: "谷歌日历配置",
@@ -1458,16 +1479,10 @@ const TRANSLATIONS = {
     sub_skills: "基本技能",
     memories: {
       title: "回忆",
-      empty:
-        "目前还没有任何记忆。当您与聊天机器人进行更多互动时，记忆会逐渐填充。",
+      empty: "目前还没有任何回忆。请让代理记住某些内容，或者",
       empty_cta: "创建一个新的记忆",
       tab_workspace: "工作空间",
       tab_global: "全球",
-      toggle: {
-        label: "启用个性化设置",
-        description:
-          "让你的助手能够回忆起与你或这个工作场所相关的事实，并在对话中使用这些信息。",
-      },
       auto_extraction: {
         label: "自动回忆",
         description: "让您的助手在后台自动创建回忆。",

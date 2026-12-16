@@ -240,12 +240,6 @@ const TRANSLATIONS = {
         title: "Agencja",
       },
     },
-    history: {
-      title: "Historia czatu",
-      "desc-start":
-        "Liczba poprzednich wiadomości, które zostaną uwzględnione w pamięci krótkotrwałej",
-      recommend: "Zalecane: 20.",
-    },
     prompt: {
       title: "Instrukcja systemowa",
       description:
@@ -298,6 +292,21 @@ const TRANSLATIONS = {
       "Odpowiedź osiągnęła maksymalną dopuszczalną liczbę tokenów. Zwiększ limit maksymalnej liczby tokenów, które model może wygenerować, aby uzyskać dłuższe odpowiedzi.",
     no_response: "Model nie odpowiedział.",
     agent_session_exited: "Sesja agenta została zakończona.",
+    history_overflow: {
+      title: "Zarządzanie kontekstem",
+      description:
+        "Co się dzieje, gdy rozmowa nie mieści się już w oknie kontekstowym modelu.",
+      compact: {
+        title: "Podsumuj starsze wiadomości (zalecane)",
+        description:
+          "Starsze wiadomości są zastępowane podsumowaniem, tak jak robi to /compact.",
+      },
+      prune: {
+        title: "Pomiń najstarsze wiadomości",
+        description:
+          "Najstarsze wiadomości nie są przekazywane modelowi. Nic nie jest podsumowywane.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Identyfikator wektorowej bazy danych",
@@ -345,10 +354,26 @@ const TRANSLATIONS = {
       wait: "-- oczekiwanie na modele",
     },
     skill: {
-      rag: {
-        title: "RAG i pamięć długotrwała",
+      contextSearch: {
+        title: "Wyszukiwanie kontekstu",
         description:
-          'Pozwól agentowi wykorzystać twoje lokalne dokumenty, aby odpowiedzieć na zapytanie lub poproś agenta o "zapamiętanie" fragmentów treści w celu odzyskania pamięci długoterminowej.',
+          "Pozwól agentowi przeszukiwać osadzone dokumenty i wspomnienia, aby pomóc odpowiedzieć na zapytanie, oraz zapisywać nowe wspomnienia na Twoją prośbę.",
+        skills: {
+          "search-documents": {
+            title: "Osadzone dokumenty",
+            description: "Przeszukuj dokumenty osadzone w przestrzeni roboczej",
+          },
+          "search-memories": {
+            title: "Wspomnienia",
+            description:
+              "Przeszukuj globalne wspomnienia i wspomnienia przestrzeni roboczej",
+          },
+          "save-memory": {
+            title: "Zapisuj wspomnienia",
+            description:
+              "Zapisuj wspomnienie przestrzeni roboczej, gdy poprosisz agenta, aby coś zapamiętał",
+          },
+        },
       },
       view: {
         title: "Wyświetlanie i podsumowywanie dokumentów",
@@ -385,7 +410,7 @@ const TRANSLATIONS = {
         readActions: "Czytać akcje",
         writeActions: "Działania",
         warning:
-          "Dostęp do systemu plików może być niebezpieczny, ponieważ może modyfikować lub usuwać pliki. Prosimy o zapoznanie się z dokumentacją <a> przed włączeniem tej funkcji.",
+          "Dostęp do systemu plików może być niebezpieczny, ponieważ może modyfikować lub usuwać pliki. Prosimy o zapoznanie się z <a>dokumentacją</a> przed włączeniem tej funkcji.",
         skills: {
           "read-text-file": {
             title: "Otwórz plik",
@@ -1573,15 +1598,10 @@ const TRANSLATIONS = {
     memories: {
       title: "Wspomnienia",
       empty:
-        "Na razie nie ma żadnych wspomnień. Po interakcji z chatbotem, więcej informacji i wspomnień się pojawi.",
+        "Na razie nie ma wspomnień. Możesz poprosić agenta, aby coś zapamiętał, lub",
       empty_cta: "stworzyć nową pamięć",
       tab_workspace: "Przestrzeń robocza",
       tab_global: "Globalny",
-      toggle: {
-        label: "Włącz personalizację",
-        description:
-          "Pozwól swojemu asystentowi przypominać informacje na temat Ciebie lub tego miejsca pracy i wykorzystywać je podczas rozmów.",
-      },
       auto_extraction: {
         label: "Automatyczne wspomnienia",
         description:

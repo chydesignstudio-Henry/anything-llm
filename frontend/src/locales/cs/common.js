@@ -248,12 +248,6 @@ const TRANSLATIONS = {
         title: "Zástupce",
       },
     },
-    history: {
-      title: "Historie chatu",
-      "desc-start":
-        "Počet předchozích chatů, které budou zahrnuty do krátkodobé paměti odpovědi.",
-      recommend: "Doporučeno 20. ",
-    },
     prompt: {
       title: "Systémová výzva",
       description:
@@ -306,6 +300,20 @@ const TRANSLATIONS = {
       "Odpověď dosáhla maximálního limitu tokenů. Zvyšte maximální počet tokenů, které model může generovat, aby bylo možné získat delší odpovědi.",
     no_response: "Model nedokázal odpovědět.",
     agent_session_exited: "Ukončili jste relaci agenta.",
+    history_overflow: {
+      title: "Správa kontextu",
+      description:
+        "Co se stane, když se chat už nevejde do kontextového okna modelu.",
+      compact: {
+        title: "Shrnout starší zprávy (doporučeno)",
+        description:
+          "Starší zprávy se nahradí shrnutím, stejně jako při použití /compact.",
+      },
+      prune: {
+        title: "Vynechat nejstarší zprávy",
+        description: "Nejstarší zprávy se modelu nepředají. Nic se neshrnuje.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Identifikátor vektorové databáze",
@@ -353,10 +361,26 @@ const TRANSLATIONS = {
       wait: "-- čekání na modely --",
     },
     skill: {
-      rag: {
-        title: "RAG a dlouhodobá paměť",
+      contextSearch: {
+        title: "Vyhledávání v kontextu",
         description:
-          'Umožněte agentovi využívat vaše místní dokumenty k odpovědi na dotaz nebo požádejte agenta, aby si "zapamatoval" části obsahu pro dlouhodobé načítání.',
+          "Umožněte agentovi prohledávat vložené dokumenty a paměti, aby pomohl zodpovědět dotaz, a ukládat nové paměti, když o to požádáte.",
+        skills: {
+          "search-documents": {
+            title: "Vložené dokumenty",
+            description: "Prohledávat dokumenty vložené do pracovního prostoru",
+          },
+          "search-memories": {
+            title: "Paměti",
+            description:
+              "Prohledávat globální paměti i paměti pracovního prostoru",
+          },
+          "save-memory": {
+            title: "Ukládat paměti",
+            description:
+              "Uložit paměť pracovního prostoru, když agenta požádáte, aby si něco zapamatoval",
+          },
+        },
       },
       view: {
         title: "Zobrazit a shrnout dokumenty",
@@ -1580,15 +1604,10 @@ const TRANSLATIONS = {
     memories: {
       title: "Paměti",
       empty:
-        "Dosud žádné vzpomínky. Jak budete více komunikovat s chatbotem, budou se postupně objevovat další.",
-      empty_cta: "vytvořit nový paměťový záznam",
+        "Zatím žádné vzpomínky. Požádejte agenta, aby si něco zapamatoval, nebo",
+      empty_cta: "vytvořte nový paměťový záznam",
       tab_workspace: "Pracovní prostor",
       tab_global: "Globální",
-      toggle: {
-        label: "Povolte personalizaci",
-        description:
-          "Nechte svého asistenta, aby si vybavil informace o vás nebo o tomto pracovním prostoru a použil je při konverzaci.",
-      },
       auto_extraction: {
         label: "Automatické vzpomínky",
         description:

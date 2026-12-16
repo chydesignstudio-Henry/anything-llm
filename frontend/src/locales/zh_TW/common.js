@@ -197,11 +197,6 @@ const TRANSLATIONS = {
         title: "經紀人",
       },
     },
-    history: {
-      title: "對話紀錄",
-      "desc-start": "會納入回應短期記憶的過往對話訊息數量。",
-      recommend: "建議值為 20。",
-    },
     prompt: {
       title: "系統提示詞",
       description:
@@ -252,6 +247,18 @@ const TRANSLATIONS = {
       "回應已達到最大輸出token限制。請增加模型的最大輸出token數量，以便產生更長的回應。",
     no_response: "模型未能回應。",
     agent_session_exited: "你已結束代理程式工作階段。",
+    history_overflow: {
+      title: "上下文管理",
+      description: "當對話內容超出模型的上下文視窗時，系統如何處理。",
+      compact: {
+        title: "總結較早的訊息（建議）",
+        description: "較早的訊息會由摘要取代，與 /compact 的效果相同。",
+      },
+      prune: {
+        title: "捨棄最早的訊息",
+        description: "最早的訊息不會提供給模型，也不會產生總結。",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "向量資料庫識別碼",
@@ -295,10 +302,24 @@ const TRANSLATIONS = {
       wait: "-- 正在等待模型 --",
     },
     skill: {
-      rag: {
-        title: "RAG 與長期記憶體",
+      contextSearch: {
+        title: "上下文搜尋",
         description:
-          "讓智慧代理人可運用本機文件回答問題，也能要求智慧代理人「記住」特定內容片段，以供長期記憶擷取。",
+          "讓智慧代理人搜尋已嵌入的文件和回憶，以協助回答問題，並在您要求時儲存新的回憶。",
+        skills: {
+          "search-documents": {
+            title: "已嵌入的文件",
+            description: "搜尋工作空間中已嵌入的文件",
+          },
+          "search-memories": {
+            title: "回憶",
+            description: "搜尋您的全球回憶和工作空間回憶",
+          },
+          "save-memory": {
+            title: "儲存回憶",
+            description: "當您要求智慧代理人記住某事時，儲存一則工作空間回憶",
+          },
+        },
       },
       view: {
         title: "檢視並摘要文件",
@@ -409,7 +430,7 @@ const TRANSLATIONS = {
       gmail: {
         title: "Gmail 連接器",
         description:
-          "讓您的代理能夠與 Gmail 互動：搜尋郵件、閱讀郵件討論、撰寫草稿、發送郵件，以及管理您的收件匣。請參閱相關文件。",
+          "讓您的代理能夠與 Gmail 互動：搜尋郵件、閱讀郵件討論、撰寫草稿、發送郵件，以及管理您的收件匣。請參閱<a>相關文件</a>。",
         multiUserWarning:
           "由於安全考量，Gmail 整合功能在多使用者模式下無法使用。請停用多使用者模式才能使用此功能。",
         configuration: "Gmail 設定",
@@ -1307,16 +1328,10 @@ const TRANSLATIONS = {
     sub_skills: "細項技能",
     memories: {
       title: "回憶",
-      empty:
-        "目前還沒有相關的回憶。當您與聊天機器人互動後，相關的回憶就會逐漸產生。",
+      empty: "目前還沒有回憶。請讓智慧代理人記住某些內容，或",
       empty_cta: "創造新的回憶",
       tab_workspace: "工作空間",
       tab_global: "全球",
-      toggle: {
-        label: "啟用個人化功能",
-        description:
-          "讓您的助手能夠回憶關於您或這個工作空間的相關資訊，並在對話中使用這些資訊。",
-      },
       auto_extraction: {
         label: "自動回憶",
         description: "請讓您的助理自動在背景中建立記憶",

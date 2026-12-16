@@ -204,12 +204,6 @@ const TRANSLATIONS = {
         title: "Agent",
       },
     },
-    history: {
-      title: "Chatgeschiedenis",
-      "desc-start":
-        "Het aantal vorige chats dat in het kortetermijngeheugen van de reactie wordt opgenomen.",
-      recommend: "Aanbevolen 20. ",
-    },
     prompt: {
       title: "Prompt",
       description:
@@ -263,6 +257,21 @@ const TRANSLATIONS = {
       "Het antwoord heeft het maximale aantal uitvoertokens bereikt. Verhoog het maximale aantal uitvoertokens van het model om langere antwoorden mogelijk te maken.",
     no_response: "Model kon niet reageren.",
     agent_session_exited: "Je hebt de agentsessie beëindigd.",
+    history_overflow: {
+      title: "Contextbeheer",
+      description:
+        "Wat er gebeurt als een chat niet meer in het contextvenster van het model past.",
+      compact: {
+        title: "Oudere berichten samenvatten (aanbevolen)",
+        description:
+          "Oudere berichten worden vervangen door een samenvatting, zoals /compact doet.",
+      },
+      prune: {
+        title: "De oudste berichten weglaten",
+        description:
+          "De oudste berichten worden niet meegegeven aan het model. Er wordt niets samengevat.",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "Vector database-identificator",
@@ -310,10 +319,27 @@ const TRANSLATIONS = {
       wait: "-- wachten op modellen --",
     },
     skill: {
-      rag: {
-        title: "RAG & langetermijngeheugen",
+      contextSearch: {
+        title: "Contextzoeken",
         description:
-          'Sta de agent toe om je lokale documenten te gebruiken om een vraag te beantwoorden of vraag de agent om stukken inhoud "te onthouden" voor langetermijngeheugenopslag.',
+          "Sta de agent toe om te zoeken in je ingebedde documenten en herinneringen om een vraag te helpen beantwoorden, en om nieuwe herinneringen op te slaan als je daarom vraagt.",
+        skills: {
+          "search-documents": {
+            title: "Ingebedde documenten",
+            description:
+              "Zoek in de documenten die in de werkplek zijn ingebed",
+          },
+          "search-memories": {
+            title: "Herinneringen",
+            description:
+              "Zoek in je wereldwijde herinneringen en die van de werkplek",
+          },
+          "save-memory": {
+            title: "Herinneringen opslaan",
+            description:
+              "Sla een herinnering van de werkplek op als je de agent vraagt iets te onthouden",
+          },
+        },
       },
       view: {
         title: "Documenten bekijken & samenvatten",
@@ -552,7 +578,7 @@ const TRANSLATIONS = {
       outlook: {
         title: "Outlook-connector",
         description:
-          "Laat uw agent in staat zijn om met Microsoft Outlook te communiceren: e-mails zoeken, threads lezen, concepten opstellen, e-mails versturen en uw inbox beheren via de Microsoft Graph API. Raadpleeg de documentatie.",
+          "Laat uw agent in staat zijn om met Microsoft Outlook te communiceren: e-mails zoeken, threads lezen, concepten opstellen, e-mails versturen en uw inbox beheren via de Microsoft Graph API. <a>Raadpleeg de documentatie</a>.",
         multiUserWarning:
           "De integratie met Outlook is niet beschikbaar in de modus voor meerdere gebruikers, vanwege veiligheidsoverwegingen. Om deze functie te gebruiken, moet u de modus voor meerdere gebruikers uitschakelen.",
         configuration: "Outlook-configuratie",
@@ -1401,16 +1427,10 @@ const TRANSLATIONS = {
     sub_skills: "Specifieke vaardigheden",
     memories: {
       title: "Herinneringen",
-      empty:
-        "Tot nu toe zijn er geen herinneringen. Naarmate je meer interactie hebt met de chatbot, zullen er meer herinneringen worden gevuld.",
+      empty: "Nog geen herinneringen. Vraag de agent iets te onthouden, of",
       empty_cta: "creëer een nieuwe herinnering",
       tab_workspace: "Werkplek",
       tab_global: "Wereldwijd",
-      toggle: {
-        label: "Activeer personalisatie",
-        description:
-          "Laat uw assistent informatie over u of deze werkplek onthouden en deze gebruiken in gesprekken.",
-      },
       auto_extraction: {
         label: "Automatische herinneringen",
         description:

@@ -203,11 +203,6 @@ const TRANSLATIONS = {
         title: "代理人",
       },
     },
-    history: {
-      title: "チャット履歴",
-      "desc-start": "応答の短期記憶に含まれる過去のチャット数。",
-      recommend: "推奨値: 20",
-    },
     prompt: {
       title: "プロンプト",
       description:
@@ -260,6 +255,21 @@ const TRANSLATIONS = {
       "応答が最大出力トークン数の上限に達しました。より長い応答を生成するには、モデルの最大出力トークン数を増やしてください。",
     no_response: "モデルが応答できませんでした。",
     agent_session_exited: "エージェントセッションを終了しました。",
+    history_overflow: {
+      title: "コンテキスト管理",
+      description:
+        "チャットがモデルのコンテキストウィンドウに収まらなくなったときの動作です。",
+      compact: {
+        title: "古いメッセージを要約する(推奨)",
+        description:
+          "古いメッセージは、/compact と同様に要約に置き換えられます。",
+      },
+      prune: {
+        title: "最も古いメッセージを除外する",
+        description:
+          "最も古いメッセージはモデルに渡されません。要約は行われません。",
+      },
+    },
   },
   "vector-workspace": {
     identifier: "ベクターデータベース識別子",
@@ -307,10 +317,25 @@ const TRANSLATIONS = {
       wait: "-- モデルを読み込み中 --",
     },
     skill: {
-      rag: {
-        title: "RAGと長期記憶",
+      contextSearch: {
+        title: "コンテキスト検索",
         description:
-          "エージェントがローカルドキュメントを活用して質問に答えたり、内容を「記憶」して長期的に参照できるようにします。",
+          "エージェントが埋め込まれたドキュメントや思い出を検索して質問への回答に役立てたり、ご依頼に応じて新しい思い出を保存したりできるようにします。",
+        skills: {
+          "search-documents": {
+            title: "埋め込み済みドキュメント",
+            description: "作業スペースに埋め込まれたドキュメントを検索します",
+          },
+          "search-memories": {
+            title: "思い出",
+            description: "グローバルな思い出と作業スペースの思い出を検索します",
+          },
+          "save-memory": {
+            title: "思い出を保存",
+            description:
+              "エージェントに何かを覚えるよう依頼したときに、作業スペースの思い出を保存します",
+          },
+        },
       },
       view: {
         title: "ドキュメントの閲覧と要約",
@@ -542,7 +567,7 @@ const TRANSLATIONS = {
       outlook: {
         title: "Outlook 連携機能",
         description:
-          "エージェントがMicrosoft Outlookと連携できるようにする - Microsoft Graph APIを使用して、メールの検索、スレッドの閲覧、ドラフトの作成、メールの送信、およびインボックスの管理を行う。詳細については、ドキュメントを参照してください。",
+          "エージェントがMicrosoft Outlookと連携できるようにする - Microsoft Graph APIを使用して、メールの検索、スレッドの閲覧、ドラフトの作成、メールの送信、およびインボックスの管理を行う。詳細については、<a>ドキュメントを参照</a>してください。",
         multiUserWarning:
           "Outlookとの連携は、セキュリティ上の理由から、複数ユーザーモードでは利用できません。この機能を使い始めるには、複数ユーザーモードを無効にする必要があります。",
         configuration: "Outlook の設定",
@@ -638,7 +663,7 @@ const TRANSLATIONS = {
       googleCalendar: {
         title: "Google カレンダー 連携機能",
         description:
-          "エージェントがGoogleカレンダーと連携できるようにする - カレンダーの表示、イベントの取得、イベントの作成と更新、およびRSVPの管理を可能にする。詳細については、ドキュメントを参照してください。",
+          "エージェントがGoogleカレンダーと連携できるようにする - カレンダーの表示、イベントの取得、イベントの作成と更新、およびRSVPの管理を可能にする。詳細については、<a>ドキュメントを参照</a>してください。",
         multiUserWarning:
           "Google カレンダーとの連携は、セキュリティ上の理由から、複数ユーザーモードでは利用できません。この機能をご利用いただくには、複数ユーザーモードを無効にする必要があります。",
         configuration: "Google カレンダーの設定",
@@ -1373,15 +1398,10 @@ const TRANSLATIONS = {
     memories: {
       title: "思い出",
       empty:
-        "現時点では、記憶はまだありません。チャットボットとのやり取りを続けると、徐々に記憶が埋まっていくでしょう。",
+        "現時点では、思い出はまだありません。エージェントに何かを覚えるよう頼むか、",
       empty_cta: "新しい記憶を作成する",
       tab_workspace: "作業スペース",
       tab_global: "世界的な",
-      toggle: {
-        label: "パーソナライズ機能を有効にする",
-        description:
-          "アシスタントに、あなたやこの作業スペースに関する情報を思い出させ、会話の中で活用してもらうようにしましょう。",
-      },
       auto_extraction: {
         label: "自動生成された思い出",
         description:
