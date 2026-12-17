@@ -46,7 +46,13 @@ function adminEndpoints(app) {
 
   app.get(
     "/admin/users",
-    [validatedRequest, strictPermissionValid(PERMISSIONS.usersManage)],
+    [
+      validatedRequest,
+      strictPermissionValid([
+        PERMISSIONS.usersManage,
+        PERMISSIONS.workspacesMembers,
+      ]),
+    ],
     async (_request, response) => {
       try {
         const users = await User.where();
@@ -299,6 +305,7 @@ function adminEndpoints(app) {
             "role_created",
             {
               role: role.name,
+              label: role.label,
               permissions: role.permissions,
               createdBy: currUser.username,
             },
@@ -328,6 +335,7 @@ function adminEndpoints(app) {
             "role_updated",
             {
               role: role.name,
+              label: role.label,
               permissions: role.permissions,
               updatedBy: currUser.username,
             },
@@ -357,6 +365,7 @@ function adminEndpoints(app) {
             "role_deleted",
             {
               role: role?.name,
+              label: role?.label,
               usersMovedToDefault: movedUsers,
               deletedBy: currUser.username,
             },
